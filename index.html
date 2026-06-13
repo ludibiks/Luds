@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luds & Caren Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+body{
+font-family:'Poppins',sans-serif;
+background:#faf8f5;
+color:#333;
+line-height:1.6;
+padding-top: 60px;
+}
+.floating-nav {
+position: fixed;
+top: 15px;
+left: 50%;
+transform: translateX(-50%);
+width: 90%;
+max-width: 600px;
+background: rgba(255, 255, 255, 0.85);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+padding: 10px 20px;
+border-radius: 30px;
+box-shadow: 0 px 32px rgba(200, 155, 109, 0.15);
+z-index: 10000;
+display: flex;
+justify-content: space-around;
+align-items: center;
+border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.floating-nav a {
+text-decoration: none;
+color: #555;
+font-size: 0.85rem;
+font-weight: 500;
+letter-spacing: 1px;
+text-transform: uppercase;
+transition: color 0.3s ease;
+padding: 5px 10px;
+}
+.floating-nav a:hover {
+color: #c89b6d;
+}
+section{
+padding:80px 20px;
+text-align:center;
+}
+.hero{
+height:100vh;
+background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),
+url('https://images.unsplash.com/photo-1519741497674-611481863552') center/cover;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+}
+.hero h1{
+font-family:'Playfair Display',serif;
+font-size:4rem;
+}
+.hero p{
+font-size:1.2rem;
+margin-top:10px;
+}
+.countdown{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+.box{
+background:white;
+padding:20px;
+border-radius:10px;
+min-width:90px;
+box-shadow:0 4px 10px rgba(0,0,0,.1);
+}
+.box h2{
+color:#c89b6d;
+}
+h2.section-title{
+font-family:'Playfair Display',serif;
+font-size:2.5rem;
+margin-bottom:30px;
+color:#c89b6d;
+}
+.schedule{
+max-width:700px;
+margin:auto;
+text-align:left;
+}
+.schedule-item{
+padding:15px;
+border-left:3px solid #c89b6d;
+margin-bottom:15px;
+background:white;
+}
+.interactive-item {
+cursor: pointer;
+position: relative;
+}
+.interactive-item::after {
+content: '▾';
+float: right;
+color: #c89b6d;
+transition: transform 0.3s ease;
+font-size: 1.1rem;
+}
+.interactive-item.active-toggle::after {
+transform: rotate(-180deg);
+}
+.schedule-sub-container {
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.4s ease-out, opacity 0.3s ease-out;
+opacity: 0;
+}
+.interactive-item.active-toggle .schedule-sub-container {
+opacity: 1;
+/* Adjust if you plan to add many sub-items later */
+max-height: 200px; 
+}
+.schedule-sub-item {
+margin-top: 8px;
+padding-left: 15px;
+font-size: 0.9rem;
+color: #666;
+border-left: 2px dashed #e1cbb5;
+}
+.entourage{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+max-width:1000px;
+margin:auto;
+}
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 8px 15px rgba(0,0,0,.3);
+}
+form{
+max-width:600px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+input, select, textarea{
+padding:12px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+button{
+padding:14px;
+background:#c89b6d;
+border:none;
+color:white;
+font-size:16px;
+border-radius:8px;
+cursor:pointer;
+}
+button:hover{
+opacity:.9;
+}
+.map-container {
+max-width: 450px;
+width: 100%;
+aspect-ratio: 1 / 1;
+margin: 0 auto;
+}
+iframe.embed-map-frame {
+width: 100%;
+height: 100%;
+border: none;
+border-radius: 12px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+footer{
+background:#222;
+color:white;
+padding:30px;
+text-align:center;
+}
+@media(max-width:768px){
+.hero h1{
+font-size:2.8rem;
+}
+.floating-nav {
+width: 95%;
+padding: 8px 10px;
+}
+.floating-nav a {
+font-size: 0.75rem;
+padding: 3px 6px;
+}
+}
+html{scroll-behavior:smooth}
+.hero h1{animation:fadeUp 1.5s ease}
+.hero p{animation:fadeUp 2s ease}
+.box{transition:transform .3s ease}
+.box:hover,.card:hover,.schedule-item:hover{transform:translateY(-8px) scale(1.03)}
+.card,.schedule-item{transition:all .3s ease}
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s ease}
+.reveal.active{opacity:1;transform:translateY(0)}
+.progress-bar{position:fixed;top:0;left:0;height:5px;background:#c89b6d;width:0;z-index:9999}
+.floating-heart{
+position:fixed;
+bottom:-30px;
+font-size:20px;
+animation:floatUp 8s linear forwards;
+pointer-events:none;
+z-index:1;
+}
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(40px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes floatUp{
+to{transform:translateY(-110vh);opacity:0}
+}
+.carousel-container {
+display: flex;
+overflow-x: auto;
+scroll-behavior: smooth;
+scroll-snap-type: x mandatory;
+max-width: 450px; 
+height: 600px; 
+margin: 20px auto;
+border-radius: 12px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+-ms-overflow-style: none; 
+scrollbar-width: none; 
+}
+.carousel-container::-webkit-scrollbar {
+display: none;
+}
+.carousel-container img {
+width: 100%;
+height: 100%;
+flex-shrink: 0;
+scroll-snap-align: start;
+object-fit: cover; 
+object-position: center;
+}
+.carousel-controls {
+margin: 15px 0;
+display: flex;
+justify-content: center;
+gap: 20px;
+}
+.carousel-controls label {
+cursor: pointer;
+font-size: 0.9rem;
+display: flex;
+align-items: center;
+gap: 6px;
+color: #555;
+}
+.carousel-radio {
+accent-color: #c89b6d; 
+}
+
+/* Intro Screen */
+#introScreen{
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#c89b6d,#f5e6d3);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999999;
+animation:fadeOut 1.2s ease forwards;
+animation-delay:3600s;
+}
+.intro-content{text-align:center;color:white;animation:zoomIn 1.5s ease;}
+.intro-content h1{font-family:'Playfair Display',serif;font-size:4rem;letter-spacing:3px;margin-bottom:10px;}
+.intro-content p{font-size:1.2rem;margin-bottom:20px;}
+.intro-content span{display:block;font-size:.9rem;opacity:.8;animation:pulse 1.5s infinite;}
+@keyframes zoomIn{from{opacity:0;transform:scale(.5);}to{opacity:1;transform:scale(1);}}
+@keyframes fadeOut{to{opacity:0;visibility:hidden;}}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+</style>
+</head>
+<body>
+
+<div id="introScreen">
+    <div class="intro-content">
+        <h1>Luds &amp; Caren</h1>
+        <h2>2027</h2>
+        <span>Tap Anywhere to Enter</span>
+    </div>
+</div>
+
+<div class="progress-bar" id="progressBar" style="height: 15px;"></div>
+<nav class="floating-nav">
+<a href="#home">Home</a>
+<a href="#details">Details</a>
+<a href="#schedule">Schedule</a>
+<a href="#rsvp">RSVP</a>
+</nav>
+<section class="hero" id="home">
+<h1>Luds & Caren</h1>
+<p>Together with our families, invite you to celebrate our wedding</p>
+<p><strong>September 1, 2027</strong></p>
+<div class="countdown">
+<div class="box">
+<h2 id="days">0</h2>
+<p style="color:#c89b6d;">Days</p>
+</div>
+<div class="box">
+<h2 id="hours">0</h2>
+<p style="color:#c89b6d;">Hours</p>
+</div>
+<div class="box">
+<h2 id="minutes">0</h2>
+<p style="color:#c89b6d;">Minutes</p>
+</div>
+</section>
+<section class="reveal" id="details">
+<h2 class="section-title">Wedding Details</h2>
+<p><strong>Date:</strong> September 1, 2027</p>
+<p><strong>Ceremony:</strong> Diocesan Shrine and Parish of Saint Pio of Pietrelcina - 2:00 PM</p>
+<p><strong>Reception:</strong> White Barn Events Place - 5:00 PM</p>
+</section>
+<section class="reveal" id="schedule">
+<h2 class="section-title">Program Schedule</h2>
+<div class="schedule">
+<div class="schedule-item">
+<strong>2:00 PM</strong> - Wedding Ceremony
+</div>
+<div class="schedule-item">
+<strong>3:30 PM</strong> - Photo Session
+</div>
+<div class="schedule-item interactive-item" id="receptionItem">
+<strong>5:00 PM</strong> - Reception Starts
+<div class="schedule-sub-container">
+<div class="schedule-sub-item">5:00 PM - Guest Registration & Welcome Drinks</div>
+<div class="schedule-sub-item">5:30 PM - Grand Entrance of the Couple</div>
+<div class="schedule-sub-item">5:45 PM - Another Sample 1</div>
+<div class="schedule-sub-item">5:45 PM - Another Sample 1</div>
+</div>
+</div>
+<div class="schedule-item">
+<strong>6:00 PM</strong> - Dinner
+</div>
+<div class="schedule-item">
+<strong>7:00 PM</strong> - Speeches & Toasts
+</div>
+<div class="schedule-item">
+<strong>8:00 PM</strong> - First Dance
+</div>
+<div class="schedule-item">
+<strong>9:00 PM</strong> - Party & Celebration
+</div>
+</div>
+</section>
+<section class="reveal">
+<h2 class="section-title">Entourage</h2>
+<div class="entourage">
+<div class="card">
+<h3>Principal Sponsors</h3>
+<p>Mr. Sample Sponsor</p>
+<p>Mrs. Sample Sponsor</p>
+</div>
+<div class="card">
+<h3>Best Man</h3>
+<p>Andy Baculo</p>
+</div>
+<div class="card">
+<h3>Maid of Honor</h3>
+<p>Blank Blank</p>
+</div>
+<div class="card">
+<h3>Bridesmaids</h3>
+<p>Blank Blank</p>
+<p>Blank Blank</p>
+<p>Blank Blank</p>
+</div>
+<div class="card">
+<h3>Groomsmen</h3>
+<p>John Lee Reyes</p>
+<p>Justine Reyes</p>
+<p>Jules Christian Anesco</p>
+</div>
+</div>
+</section>
+<section class="reveal" id="rsvp">
+<h2 class="section-title">RSVP</h2>
+<form>
+<input type="text" placeholder="Full Name" required>
+<input type="email" placeholder="Email Address" required>
+<input type="text" placeholder="Nickname" required>
+<select>
+<option value="" disabled selected hidden>Will you attend?</option>
+<option>Yes, I will attend</option>
+<option>Sorry, I can't make it</option>
+</select>
+<select required>
+<option value="" disabled selected hidden>Do you have plus one?</option>
+<option value="1">Yes, I have a plus one.</option>
+<option value="2">No, I don't have a plus one.</option>
+</select>
+<select required>
+<option value="">Relationship to Couple</option>
+<option>Family of Groom</option>
+<option>Family of Bride</option>
+<option>Friend of Groom</option>
+<option>Friend of Bride</option>
+<option>Work Colleague</option>
+<option>Principal Sponsor</option>
+<option>Guest</option>
+</select>
+<textarea rows="4" placeholder="Message"></textarea>
+<button type="submit">Submit RSVP</button>
+</form>
+</section>
+<section class="reveal">
+<h2 class="section-title">Dress Code</h2>
+<p>Formal Attire</p>
+<p style="margin-bottom: 10px;">Preferred Colors: Sage Green, Beige, Champagne</p>
+<div class="carousel-controls">
+<label><input type="radio" name="dress-code-pic" class="carousel-radio" data-index="0" checked> Men</label>
+<label><input type="radio" name="dress-code-pic" class="carousel-radio" data-index="1"> Women</label>
+</div>
+<div class="carousel-container" id="carouselContainer">
+<img src="https://i.pinimg.com/736x/f5/53/79/f5537938ce1a4d660e97fdad182de6c5.jpg" alt="Dress Code Option 1">
+<img src="https://i.pinimg.com/1200x/fd/99/6e/fd996ee80f5c6dd9522061dbad9d9fa8.jpg" alt="Dress Code Option 2">
+</div>
+</section>
+<section class="reveal">
+<h2 class="section-title">Church Location</h2>
+<div class="map-container">
+<iframe class="embed-map-frame" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.com/maps?width=600&height=400&hl=en&q=106%20Sumulong%20Hwy%2C%20Antipolo%2C%201870%20Rizal&t=&z=14&ie=UTF8&iwloc=B&output=embed"></iframe>
+</div>
+</section>
+<section class="reveal">
+<h2 class="section-title">Reception Location</h2>
+<div class="map-container">
+<iframe class="embed-map-frame" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.com/maps?width=600&height=400&hl=en&q=White%20Barn%20Events%20Place&t=&z=14&ie=UTF8&iwloc=B&output=embed"></iframe>
+</div>
+</section>
+<footer>
+<p>We can't wait to celebrate with you!</p>
+<p>Luds & Caren • 2027</p>
+</footer>
+<script>
+const weddingDate = new Date("Sept 1, 2027 14:00:00").getTime();
+setInterval(() => {
+const now = new Date().getTime();
+const distance = weddingDate - now;
+document.getElementById("days").innerHTML =
+Math.floor(distance / (1000 * 60 * 60 * 24));
+document.getElementById("hours").innerHTML =
+Math.floor((distance % (1000 * 60 * 60 * 24)) /
+(1000 * 60 * 60));
+document.getElementById("minutes").innerHTML =
+Math.floor((distance % (1000 * 60 * 60)) /
+(1000 * 60));
+document.getElementById("seconds").innerHTML =
+Math.floor((distance % (1000 * 60)) / 1000);
+},1000);
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting)e.target.classList.add('active');
+});
+},{threshold:.15});
+reveals.forEach(r=>obs.observe(r));
+window.addEventListener('scroll',()=>{
+const h=document.documentElement;
+const sc=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+document.getElementById('progressBar').style.width=sc+'%';
+});
+setInterval(()=>{
+const h=document.createElement('div');
+h.className='floating-heart';
+h.innerHTML="<span style='color: pink;'>❤</span>";
+h.style.left=Math.random()*100+'vw';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},2500);
+document.querySelector('form')?.addEventListener('submit',e=>{
+e.preventDefault();
+const name=e.target.querySelector('input').value;
+localStorage.setItem('weddingRSVP',name);
+alert('Thank you for your RSVP, '+name+'!');
+});
+const carousel = document.getElementById('carouselContainer');
+const radios = document.querySelectorAll('.carousel-radio');
+radios.forEach(radio => {
+radio.addEventListener('change', (e) => {
+const index = e.target.getAttribute('data-index');
+const imageWidth = carousel.clientWidth;
+carousel.scrollTo({
+left: imageWidth * index,
+behavior: 'smooth'
+});
+});
+});
+carousel.addEventListener('scroll', () => {
+const index = Math.round(carousel.scrollLeft / carousel.clientWidth);
+if (radios[index]) {
+radios[index].checked = true;
+}
+});
+
+// Interactive Reception Sub-time Toggle Logic
+document.getElementById('receptionItem').addEventListener('click', function() {
+this.classList.toggle('active-toggle');
+});
+
+const intro=document.getElementById("introScreen");
+if(intro){
+intro.addEventListener("click",()=>{
+intro.style.opacity="0";
+intro.style.visibility="hidden";
+});
+setTimeout(()=>{
+intro.style.opacity="0";
+intro.style.visibility="hidden";
+},3600000);
+}
+
+</script>
+</body>
+</html>
